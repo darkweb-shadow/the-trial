@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <title>Shadow OS • Search & Ecosystem</title>
+    <title>Shadow OS • Private Ecosystem</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,60 +14,40 @@
             <div id="auth-area"></div>
             <button class="icon-btn" onclick="toggleLauncherMenu()" title="Shadow Apps">⠿</button>
             <div id="launcher-menu" class="launcher-menu">
-                <div style="font-size:12px; color:#9ca3af; font-weight:600;">SHADOW APPS</div>
+                <div style="font-size:11px; color:#a1a1aa; font-weight:700; letter-spacing:1px;">SHADOW ECOSYSTEM</div>
                 <div id="launcher-grid" class="launcher-grid"></div>
             </div>
         </div>
     </header>
 
     <main class="main-center">
+        <div class="shield-badge">🛡️ End-to-End Local Encryption • Zero Trackers</div>
         <h1 class="hero-title">Shadow<span>Search</span></h1>
-        <p class="subtitle">100% Independent Ecosystem • Zero Third-Party Trackers</p>
+        <p class="subtitle">Independent Search, Productivity Suite & App Ecosystem</p>
 
-        <div class="search-bar">
-            <input type="text" id="search-input" placeholder="Search Shadow Apps, Sheets, Docs, or saved notes..." onkeyup="runInternalSearch()">
+        <form class="search-bar" onsubmit="handleSearchSubmit(event)">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Search apps, spreadsheets, documents, or press Enter..." onkeyup="runInternalSearch()" autocomplete="off">
+            <button type="submit" class="primary-btn" style="padding:6px 14px;">Search</button>
+        </form>
+
+        <div class="quick-pills">
+            <a href="sheets.html" class="pill-btn">📊 Shadow Sheets</a>
+            <a href="docs.html" class="pill-btn">📝 Shadow Docs</a>
+            <a href="store.html" class="pill-btn">🛍️ App Store</a>
+            <a href="radar.html" class="pill-btn">📡 Visitor Radar</a>
         </div>
 
         <div id="search-results" class="search-results"></div>
     </main>
 
-    <!-- Shadow ID Account Modal -->
-    <div id="auth-modal" class="modal">
-        <div class="modal-box">
-            <h3 style="margin-bottom:6px;">Shadow ID Account</h3>
-            <p style="font-size:12px; color:#9ca3af; margin-bottom:12px;">Create or login to your independent Shadow OS identity.</p>
-            <input type="text" id="auth-user" placeholder="Choose Username (e.g. akash)">
-            <input type="password" id="auth-pass" placeholder="Password">
-            <p id="auth-msg" style="font-size:12px; color:#f87171; margin:6px 0;"></p>
-            <div style="display:flex; gap:10px; margin-top:12px;">
-                <button class="primary-btn" style="flex:1;" onclick="handleLogin()">Login</button>
-                <button class="primary-btn" style="flex:1; background:#2563eb;" onclick="handleRegister()">Create ID</button>
-                <button class="danger-btn" onclick="closeAuthModal()">✕</button>
-            </div>
-        </div>
-    </div>
-
-    <footer>Built from scratch by Joe Akash • 100% Copyright-Free Independent Code</footer>
+    <footer>Built from scratch by Joe Akash • 100% Independent Code</footer>
 
     <script src="system.js"></script>
     <script>
-        function openAuthModal() { document.getElementById('auth-modal').classList.add('active'); }
-        function closeAuthModal() { document.getElementById('auth-modal').classList.remove('active'); }
-
-        async function handleRegister() {
-            const u = document.getElementById('auth-user').value;
-            const p = document.getElementById('auth-pass').value;
-            const res = await registerShadowAccount(u, p);
-            if (res.ok) location.reload();
-            else document.getElementById('auth-msg').innerText = res.msg;
-        }
-
-        async function handleLogin() {
-            const u = document.getElementById('auth-user').value;
-            const p = document.getElementById('auth-pass').value;
-            const res = await loginShadowAccount(u, p);
-            if (res.ok) location.reload();
-            else document.getElementById('auth-msg').innerText = res.msg;
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            runInternalSearch();
         }
 
         function runInternalSearch() {
@@ -75,9 +55,10 @@
             const box = document.getElementById('search-results');
             if (!q) { box.innerHTML = ''; return; }
 
-            // Search across Shadow Apps + Saved Docs + Saved Sheets
             const appMatches = ALL_APPS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
             const savedDoc = localStorage.getItem('shadow_doc_content') || '';
+            const savedSheet = localStorage.getItem('shadow_sheet_data') || '';
+
             let html = appMatches.map(a => `
                 <div class="result-card">
                     <a href="${a.url}">${a.emoji} ${a.name}</a>
@@ -88,13 +69,22 @@
             if (savedDoc.toLowerCase().includes(q)) {
                 html += `
                     <div class="result-card">
-                        <a href="docs.html">📝 Found inside your Shadow Docs</a>
+                        <a href="docs.html">📝 Found inside Shadow Docs</a>
                         <p>${savedDoc.slice(0, 120)}...</p>
                     </div>
                 `;
             }
 
-            box.innerHTML = html || `<div class="result-card"><p>No matching apps or local documents found for "${q}".</p></div>`;
+            if (savedSheet.toLowerCase().includes(q)) {
+                html += `
+                    <div class="result-card">
+                        <a href="sheets.html">📊 Found inside Shadow Sheets</a>
+                        <p>Matching cell data found in your saved spreadsheet.</p>
+                    </div>
+                `;
+            }
+
+            box.innerHTML = html || `<div class="result-card"><p>No local apps or saved files matched "<b>${q}</b>". Try searching <b>sheets</b>, <b>docs</b>, <b>store</b>, or <b>radar</b>.</p></div>`;
         }
     </script>
 </body>

@@ -1,59 +1,56 @@
-// 1. Default App Store Registry (100% Built-in Apps)
+// 1. Built-in App Registry
 const ALL_APPS = [
-    { id: 'search', name: 'Shadow Search', emoji: '🔍', url: 'index.html', desc: 'Private zero-trace search hub', core: true },
-    { id: 'store', name: 'App Store', emoji: '🛍️', url: 'store.html', desc: 'Install & manage Shadow OS apps', core: true },
-    { id: 'sheets', name: 'Shadow Sheets', emoji: '📊', url: 'sheets.html', desc: 'Spreadsheet & formula calculator', core: false },
-    { id: 'docs', name: 'Shadow Docs', emoji: '📝', url: 'docs.html', desc: 'Secure offline-first document editor', core: false },
-    { id: 'radar', name: 'Visitor Radar', emoji: '📡', url: 'radar.html', desc: 'Self-hosted visitor & device monitor', core: false }
+    { id: 'search', name: 'Shadow Search', emoji: '🔍', url: 'index.html', desc: 'Private search hub', core: true },
+    { id: 'store', name: 'App Store', emoji: '🛍️', url: 'store.html', desc: 'Install & manage apps', core: true },
+    { id: 'sheets', name: 'Shadow Sheets', emoji: '📊', url: 'sheets.html', desc: 'Spreadsheet & formulas', core: false },
+    { id: 'docs', name: 'Shadow Docs', emoji: '📝', url: 'docs.html', desc: 'Private document editor', core: false },
+    { id: 'radar', name: 'Visitor Radar', emoji: '📡', url: 'radar.html', desc: 'Visitor & device monitor', core: false }
 ];
 
-// 2. Password Hashing using Native Browser Web Crypto API
-async function hashPassword(password) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(password);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+// 2. Pure JS Hash Function (Works on HTTP, HTTPS, and Local Files!)
+function simpleHash(str) {
+    let hash = 5381;
+    for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) + hash) + str.charCodeAt(i);
+    }
+    return 'sh_' + (hash >>> 0).toString(16);
 }
 
-// 3. Shadow ID Account Management
+// 3. Shadow ID Account System
 function getUsers() {
-    return JSON.parse(localStorage.getItem('shadow_users') || '{}');
+    try { return JSON.parse(localStorage.getItem('shadow_users') || '{}'); }
+    catch { return {}; }
 }
 
 function getCurrentUser() {
     const username = localStorage.getItem('shadow_active_user');
     if (!username) return null;
-    const users = getUsers();
-    return users[username] || null;
+    return getUsers()[username] || null;
 }
 
-async function registerShadowAccount(username, password) {
+function registerShadowAccount(username, password) {
     username = username.trim().toLowerCase();
-    if (!username || !password) return { ok: false, msg: 'Username & password required' };
+    if (!username || !password) return { ok: false, msg: 'Username & password required!' };
     const users = getUsers();
-    if (users[username]) return { ok: false, msg: 'Shadow ID already exists!' };
+    if (users[username]) return { ok: false, msg: 'Username already exists!' };
 
-    const passHash = await hashPassword(password);
     users[username] = {
         username: username,
         email: `${username}@shadow.os`,
-        passHash: passHash,
-        installedApps: ['search', 'store', 'sheets', 'docs', 'radar'],
-        createdAt: new Date().toLocaleDateString()
+        passHash: simpleHash(password),
+        installedApps: ['search', 'store', 'sheets', 'docs', 'radar']
     };
     localStorage.setItem('shadow_users', JSON.stringify(users));
     localStorage.setItem('shadow_active_user', username);
     return { ok: true };
 }
 
-async function loginShadowAccount(username, password) {
+function loginShadowAccount(username, password) {
     username = username.trim().toLowerCase();
     const users = getUsers();
     const user = users[username];
-    if (!user) return { ok: false, msg: 'Shadow ID not found!' };
-
-    const passHash = await hashPassword(password);
-    if (user.passHash !== passHash) return { ok: false, msg: 'Wrong password!' };
+    if (!user) return { ok: false, msg: 'Account not found! Click Create Account.' };
+    if (user.passHash !== simpleHash(password)) return { ok: false, msg: 'Incorrect password!' };
 
     localStorage.setItem('shadow_active_user', username);
     return { ok: true };
@@ -64,26 +61,74 @@ function logoutShadowAccount() {
     location.reload();
 }
 
-// 4. App Store Install / Uninstall Logic
+// 4. Auto-Inject Login Modal into Every Page
+function injectAuthModal() {
+    if (document.getElementById('auth-modal')) return;
+    const modalHTML = `
+    <div id="auth-modal" class="modal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3>Shadow ID Account</h3>
+                <button class="danger-btn" style="padding:4px 10px;" onclick="closeAuthModal()">✕</button>
+            </div>
+            <p style="font-size:13px; color:#a1a1aa; margin-bottom:12px;">Sign in or create your Shadow OS account.</p>
+            <input type="text" id="auth-user" placeholder="Enter Username (e.g. akash)">
+            <input type="password" id="auth-pass" placeholder="Enter Password">
+            <p id="auth-msg" style="font-size:12px; color:#f87171; min-height:16px; margin-top:4px;"></p>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+                <button class="primary-btn" style="flex:1;" onclick="submitLogin()">Sign In</button>
+                <button class="primary-btn" style="flex:1; background:#2563eb;" onclick="submitRegister()">Create Account</button>
+            </div>
+        </div>
+    </div>`;
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+}
+
+function openAuthModal() {
+    injectAuthModal();
+    document.getElementById('auth-modal').classList.add('active');
+}
+
+function closeAuthModal() {
+    const m = document.getElementById('auth-modal');
+    if (m) m.classList.remove('active');
+}
+
+function submitRegister() {
+    const u = document.getElementById('auth-user').value;
+    const p = document.getElementById('auth-pass').value;
+    const res = registerShadowAccount(u, p);
+    if (res.ok) location.reload();
+    else document.getElementById('auth-msg').innerText = res.msg;
+}
+
+function submitLogin() {
+    const u = document.getElementById('auth-user').value;
+    const p = document.getElementById('auth-pass').value;
+    const res = loginShadowAccount(u, p);
+    if (res.ok) location.reload();
+    else document.getElementById('auth-msg').innerText = res.msg;
+}
+
+// 5. App Store Install / Uninstall
 function toggleAppInstall(appId) {
     const user = getCurrentUser();
     if (!user) {
-        alert('Please Sign In to Shadow ID first!');
+        openAuthModal();
+        document.getElementById('auth-msg').innerText = 'Sign in or create an account first to manage apps!';
         return;
     }
     const users = getUsers();
     const idx = user.installedApps.indexOf(appId);
-    if (idx > -1) {
-        user.installedApps.splice(idx, 1);
-    } else {
-        user.installedApps.push(appId);
-    }
+    if (idx > -1) user.installedApps.splice(idx, 1);
+    else user.installedApps.push(appId);
+
     users[user.username] = user;
     localStorage.setItem('shadow_users', JSON.stringify(users));
     renderLauncher();
 }
 
-// 5. Render Top Header & 9-Dots Launcher
+// 6. Header & 9-Dots Launcher Renderer
 function renderLauncher() {
     const grid = document.getElementById('launcher-grid');
     const authArea = document.getElementById('auth-area');
@@ -92,11 +137,11 @@ function renderLauncher() {
     if (authArea) {
         if (user) {
             authArea.innerHTML = `
-                <span style="font-size:13px; color:#a855f7; font-weight:600;">👤 ${user.email}</span>
+                <span style="font-size:13px; color:#c084fc; font-weight:600;">👤 ${user.email}</span>
                 <button class="danger-btn" onclick="logoutShadowAccount()">Logout</button>
             `;
         } else {
-            authArea.innerHTML = `<button class="primary-btn" onclick="openAuthModal()">Sign In / Create ID</button>`;
+            authArea.innerHTML = `<button class="primary-btn" onclick="openAuthModal()">Sign In</button>`;
         }
     }
 
@@ -113,24 +158,36 @@ function renderLauncher() {
 }
 
 function toggleLauncherMenu() {
-    document.getElementById('launcher-menu').classList.toggle('active');
+    const menu = document.getElementById('launcher-menu');
+    if (menu) menu.classList.toggle('active');
 }
 
-// 6. Self-Hosted Visitor Radar Logger (No Third-Party Tracker)
+// Close 9-dots menu when clicking outside
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('launcher-menu');
+    const btn = e.target.closest('.icon-btn');
+    if (menu && !menu.contains(e.target) && !btn) {
+        menu.classList.remove('active');
+    }
+});
+
+// 7. Visitor Radar Logger
 function logVisitor() {
-    const logs = JSON.parse(localStorage.getItem('shadow_visitor_logs') || '[]');
-    logs.unshift({
-        page: window.location.pathname.split('/').pop() || 'index.html',
-        time: new Date().toLocaleString(),
-        platform: navigator.platform || 'Unknown OS',
-        screen: `${window.screen.width}x${window.screen.height}`,
-        language: navigator.language || 'en',
-        userAgent: navigator.userAgent.slice(0, 65) + '...'
-    });
-    localStorage.setItem('shadow_visitor_logs', JSON.stringify(logs.slice(0, 100)));
+    try {
+        const logs = JSON.parse(localStorage.getItem('shadow_visitor_logs') || '[]');
+        logs.unshift({
+            page: window.location.pathname.split('/').pop() || 'index.html',
+            time: new Date().toLocaleString(),
+            platform: navigator.platform || 'Linux/Desktop',
+            screen: `${window.screen.width}x${window.screen.height}`,
+            userAgent: navigator.userAgent.slice(0, 60) + '...'
+        });
+        localStorage.setItem('shadow_visitor_logs', JSON.stringify(logs.slice(0, 100)));
+    } catch {}
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    injectAuthModal();
     renderLauncher();
     logVisitor();
 });
