@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Shadow Browser OS</title>
+<title>Shadow Browser</title>
 <style>
   :root {
     --bg: #07070b; --bar: #12121a; --card: #181824; --hover: #222232;
@@ -14,7 +14,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
   .tabs { display: flex; align-items: center; background: #050508; padding: 8px 12px 0; gap: 6px; border-bottom: 1px solid var(--border); overflow-x: auto; }
-  .tab { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #101018; color: var(--muted); padding: 8px 14px; border-radius: 10px 10px 0 0; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid transparent; border-bottom: none; min-width: 130px; }
+  .tab { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #101018; color: var(--muted); padding: 8px 14px; border-radius: 10px 10px 0 0; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid transparent; border-bottom: none; min-width: 135px; }
   .tab.active { background: var(--bar); color: #fff; border-color: var(--border); }
   .tab-x { font-size: 11px; padding: 2px 5px; border-radius: 4px; }
   .tab-x:hover { background: var(--red); color: #fff; }
@@ -32,7 +32,7 @@
   .bookmarks { display: flex; align-items: center; gap: 6px; padding: 6px 16px; background: #0d0d14; border-bottom: 1px solid var(--border); font-size: 12px; overflow-x: auto; }
   .bm { color: var(--muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
   .bm:hover { background: var(--card); color: #fff; }
-  .viewport { flex: 1; overflow-y: auto; background: radial-gradient(circle at top center, #1a1438 0%, var(--bg) 65%); padding: 28px 20px; }
+  .viewport { flex: 1; overflow-y: auto; background: radial-gradient(circle at top center, #1a1438 0%, var(--bg) 65%); padding: 24px 20px; }
   .launcher { display: none; position: fixed; top: 96px; right: 16px; width: 320px; background: var(--bar); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 25px 60px rgba(0,0,0,0.9); z-index: 150; }
   .launcher.open { display: block; }
   .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
@@ -40,10 +40,10 @@
   .app-tile:hover { border-color: var(--accent); background: var(--hover); }
   .app-tile span { display: block; font-size: 24px; margin-bottom: 6px; }
   .container { max-width: 900px; margin: 0 auto; }
-  .hero { max-width: 660px; margin: 30px auto; text-align: center; }
-  .hero h1 { font-size: 54px; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 8px; }
+  .hero { max-width: 720px; margin: 20px auto; text-align: center; }
+  .hero h1 { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 8px; }
   .hero h1 span { color: #a855f7; }
-  .search-box { display: flex; align-items: center; background: var(--bar); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px 10px 22px; margin: 24px 0; }
+  .search-box { display: flex; align-items: center; background: var(--bar); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px 10px 22px; margin: 20px 0; }
   .search-box:focus-within { border-color: var(--accent); }
   .search-box input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px; margin: 0 12px; }
   .btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
@@ -52,6 +52,7 @@
   .btn-green { background: #059669; }
   .btn-red { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
   .card { background: var(--bar); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 12px; text-align: left; }
+  .web-frame { width: 100%; height: 75vh; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
   .sheet { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--bar); }
   .sheet th, .sheet td { border: 1px solid var(--border); height: 34px; min-width: 90px; }
   .sheet th { background: var(--card); color: var(--muted); font-size: 11px; min-width: 40px; }
@@ -72,7 +73,7 @@
   <button class="icon-btn" onclick="renderView()" title="Reload">↻</button>
   <div class="omnibox">
     <span style="color:var(--green); font-size:12px;">🔒</span>
-    <input type="text" id="omni-input" value="shadow://search" placeholder="Search web, math (25*25), or enter shadow://app" onkeydown="if(event.key==='Enter') runOmnibox()">
+    <input type="text" id="omni-input" value="shadow://search" placeholder="Enter URL (wikipedia.org) or search anything..." onkeydown="if(event.key==='Enter') runOmnibox()">
     <div id="shield-btn" class="shield" onclick="toggleShield()">🛡️ Trackers Blocked: 18</div>
   </div>
   <button class="user-btn" id="user-pill" onclick="openAuth()">👤 Sign In</button>
@@ -84,15 +85,15 @@
   <div class="bm" onclick="go('shadow://store')">🛍️ App Store</div>
   <div class="bm" onclick="go('shadow://sheets')">📊 Sheets</div>
   <div class="bm" onclick="go('shadow://docs')">📝 Docs</div>
-  <div class="bm" onclick="go('shadow://canvas')">🎨 Paint Canvas</div>
-  <div class="bm" onclick="go('shadow://vault')">🔐 Password Vault</div>
+  <div class="bm" onclick="go('shadow://canvas')">🎨 Paint</div>
+  <div class="bm" onclick="go('shadow://vault')">🔐 Vault</div>
   <div class="bm" onclick="go('shadow://terminal')">💻 Terminal</div>
-  <div class="bm" onclick="go('shadow://calc')">🧮 Calculator</div>
-  <div class="bm" onclick="go('shadow://radar')">📡 Visitor Radar</div>
+  <div class="bm" onclick="go('shadow://calc')">🧮 Calc</div>
+  <div class="bm" onclick="go('shadow://radar')">📡 Radar</div>
 </div>
 <div class="viewport" id="viewport"></div>
 <div class="launcher" id="launcher">
-  <div style="font-size:11px; color:var(--muted); font-weight:700; letter-spacing:1px;">INSTALLED SHADOW APPS</div>
+  <div style="font-size:11px; color:var(--muted); font-weight:700;">SHADOW OS APPS</div>
   <div class="app-grid" id="launcher-grid"></div>
 </div>
 <div class="modal" id="auth-modal">
@@ -101,9 +102,9 @@
       <h3>Shadow ID Account</h3>
       <button class="btn btn-red" style="padding:4px 10px;" onclick="closeAuth()">✕</button>
     </div>
-    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Independent identity for your Shadow Browser & Apps.</p>
-    <input type="text" id="auth-u" placeholder="Enter Username (e.g. akash)">
-    <input type="password" id="auth-p" placeholder="Enter Password">
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Sign in or create your Shadow OS account.</p>
+    <input type="text" id="auth-u" placeholder="Username (e.g. akash)">
+    <input type="password" id="auth-p" placeholder="Password">
     <p id="auth-err" style="font-size:12px; color:var(--red); min-height:16px; margin-top:4px;"></p>
     <div style="display:flex; gap:8px; margin-top:12px;">
       <button class="btn" style="flex:1;" onclick="login()">Sign In</button>
@@ -112,18 +113,19 @@
   </div>
 </div>
 <script>
-const APPS = [
-  { id: "search", name: "Search", icon: "🔍", url: "shadow://search", desc: "Private search, instant math & web launcher", core: true },
-  { id: "store", name: "App Store", icon: "🛍️", url: "shadow://store", desc: "Install or remove independent apps", core: true },
-  { id: "sheets", name: "Sheets", icon: "📊", url: "shadow://sheets", desc: "Excel-style spreadsheet with =SUM & =AVG", core: false },
-  { id: "docs", name: "Docs", icon: "📝", url: "shadow://docs", desc: "Auto-saving private word processor", core: false },
-  { id: "canvas", name: "Paint Canvas", icon: "🎨", url: "shadow://canvas", desc: "Digital drawing board with PNG export", core: false },
-  { id: "vault", name: "Pass Vault", icon: "🔐", url: "shadow://vault", desc: "Strong password generator & local locker", core: false },
-  { id: "terminal", name: "Terminal", icon: "💻", url: "shadow://terminal", desc: "Command-line shell for Shadow OS", core: false },
-  { id: "calc", name: "Calculator", icon: "🧮", url: "shadow://calc", desc: "Fast dark-mode calculator", core: false },
-  { id: "radar", name: "Visitor Radar", icon: "📡", url: "shadow://radar", desc: "Self-hosted visitor & session monitor", core: false }
-];
-let tabs = [{ id: 1, title: "Shadow Search", url: "shadow://search", query: "" }];
+const APPS = new Array(
+  { id: "search", name: "Search", icon: "🔍", url: "shadow://search", desc: "Live web search & instant answers", core: true },
+  { id: "store", name: "App Store", icon: "🛍️", url: "shadow://store", desc: "Install or remove Shadow OS apps", core: true },
+  { id: "sheets", name: "Sheets", icon: "📊", url: "shadow://sheets", desc: "Excel spreadsheet with formulas", core: false },
+  { id: "docs", name: "Docs", icon: "📝", url: "shadow://docs", desc: "Private auto-saving document editor", core: false },
+  { id: "canvas", name: "Paint", icon: "🎨", url: "shadow://canvas", desc: "Drawing canvas with PNG export", core: false },
+  { id: "vault", name: "Pass Vault", icon: "🔐", url: "shadow://vault", desc: "Password generator & local vault", core: false },
+  { id: "terminal", name: "Terminal", icon: "💻", url: "shadow://terminal", desc: "Command-line shell", core: false },
+  { id: "calc", name: "Calculator", icon: "🧮", url: "shadow://calc", desc: "Fast dark calculator", core: false },
+  { id: "radar", name: "Radar", icon: "📡", url: "shadow://radar", desc: "Self-hosted visitor monitor", core: false }
+);
+
+let tabs = new Array({ id: 1, title: "Shadow Browser", url: "shadow://search", query: "" });
 let activeTab = 1, shieldOn = true, blocked = 18;
 
 function renderTabs() {
@@ -132,71 +134,94 @@ function renderTabs() {
       <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
       ${tabs.length > 1 ? `<span class="tab-x" onclick="closeTab(event, ${t.id})">✕</span>` : ""}
     </div>`
-  ).join("") + `<button class="add-tab" onclick="addTab()" title="New Tab">+</button>`;
+  ).join("") + `<button class="add-tab" onclick="addTab()">+</button>`;
 }
-function addTab() { const id = Date.now(); tabs.push({ id, title: "Shadow Search", url: "shadow://search", query: "" }); activeTab = id; renderAll(); }
+
+function addTab() {
+  const id = Date.now();
+  tabs.push({ id: id, title: "New Tab", url: "shadow://search", query: "" });
+  activeTab = id; renderAll();
+}
 function switchTab(id) { activeTab = id; renderAll(); }
-function closeTab(e, id) { e.stopPropagation(); tabs = tabs.filter(t => t.id !== id); if (activeTab === id) activeTab = tabs[tabs.length - 1].id; renderAll(); }
+function closeTab(e, id) {
+  e.stopPropagation();
+  tabs = tabs.filter(t => t.id !== id);
+  if (activeTab === id) activeTab = tabs.at(-1).id;
+  renderAll();
+}
+
 function go(url, customTitle) {
   const t = tabs.find(x => x.id === activeTab);
   t.url = url;
   const app = APPS.find(a => a.url === url);
   t.title = customTitle || (app ? app.name : url);
-  if (shieldOn) { blocked += Math.floor(Math.random() * 3) + 1; updateShield(); }
+  if (shieldOn) { blocked += 2; updateShield(); }
   renderAll();
 }
+
 function runOmnibox() {
   const val = document.getElementById("omni-input").value.trim();
   if (!val) return;
   if (val.startsWith("shadow://")) { go(val); return; }
+  if (val.includes(".") && !val.includes(" ")) {
+    const fullUrl = val.startsWith("http") ? val : "https://" + val;
+    go(fullUrl, val);
+    return;
+  }
   const t = tabs.find(x => x.id === activeTab);
-  t.url = "shadow://search"; t.title = "Search: " + val; t.query = val;
+  t.url = "shadow://search"; t.title = val + " - Search"; t.query = val;
   renderAll();
 }
+
 function toggleShield() { shieldOn = !shieldOn; updateShield(); }
 function updateShield() {
   const s = document.getElementById("shield-btn");
   s.className = shieldOn ? "shield" : "shield off";
   s.innerText = shieldOn ? "🛡️ Trackers Blocked: " + blocked : "⚠️ Shield Off";
 }
+
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h) + s.charCodeAt(i); return "sh_" + (h >>> 0).toString(16); }
 function getUsers() { try { return JSON.parse(localStorage.getItem("sh_users") || "{}"); } catch (e) { return {}; } }
 function getUser() { const u = localStorage.getItem("sh_active"); return u ? getUsers()[u] : null; }
+
 function openAuth() {
   const u = getUser();
   if (u) {
-    if (confirm("Signed in as " + u.email + "\n\nDo you want to Logout?")) { localStorage.removeItem("sh_active"); renderAll(); }
+    if (confirm("Signed in as " + u.email + "\n\nLogout now?")) { localStorage.removeItem("sh_active"); renderAll(); }
     return;
   }
   document.getElementById("auth-err").innerText = "";
   document.getElementById("auth-modal").classList.add("open");
 }
 function closeAuth() { document.getElementById("auth-modal").classList.remove("open"); }
+
 function signup() {
   const u = document.getElementById("auth-u").value.trim().toLowerCase();
   const p = document.getElementById("auth-p").value;
-  if (!u || !p) { document.getElementById("auth-err").innerText = "Username & password required!"; return; }
+  if (!u || !p) { document.getElementById("auth-err").innerText = "Enter username & password!"; return; }
   const users = getUsers();
-  if (users[u]) { document.getElementById("auth-err").innerText = "Username already exists!"; return; }
+  if (users[u]) { document.getElementById("auth-err").innerText = "Username taken!"; return; }
   users[u] = { username: u, email: u + "@shadow.os", pass: hash(p), apps: APPS.map(a => a.id) };
   localStorage.setItem("sh_users", JSON.stringify(users));
   localStorage.setItem("sh_active", u);
   closeAuth(); renderAll();
 }
+
 function login() {
   const u = document.getElementById("auth-u").value.trim().toLowerCase();
   const p = document.getElementById("auth-p").value;
   const users = getUsers();
-  if (!users[u] || users[u].pass !== hash(p)) { document.getElementById("auth-err").innerText = "Wrong username or password!"; return; }
+  if (!users[u] || users[u].pass !== hash(p)) { document.getElementById("auth-err").innerText = "Invalid login!"; return; }
   localStorage.setItem("sh_active", u);
   closeAuth(); renderAll();
 }
+
 function toggleLauncher() { document.getElementById("launcher").classList.toggle("open"); }
 document.addEventListener("click", function(e) {
-  const l = document.getElementById("launcher");
-  const btn = document.getElementById("dots-trigger");
-  if (l.classList.contains("open") && !l.contains(e.target) && !btn.contains(e.target)) l.classList.remove("open");
+  const l = document.getElementById("launcher"), btn = document.getElementById("dots-trigger");
+  if (l && l.classList.contains("open") && !l.contains(e.target) && !btn.contains(e.target)) l.classList.remove("open");
 });
+
 function renderLauncher() {
   const u = getUser();
   document.getElementById("user-pill").innerText = u ? "👤 " + u.email : "👤 Sign In";
@@ -205,38 +230,56 @@ function renderLauncher() {
     `<div class="app-tile" onclick="toggleLauncher(); go('${a.url}')"><span>${a.icon}</span>${a.name}</div>`
   ).join("");
 }
+
 function renderView() {
   const tab = tabs.find(t => t.id === activeTab);
   document.getElementById("omni-input").value = tab.url;
   const vp = document.getElementById("viewport");
+
+  if (tab.url.startsWith("http://") || tab.url.startsWith("https://")) {
+    vp.innerHTML = `<div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:var(--bar); padding:10px 16px; border-radius:12px; border:1px solid var(--border);">
+        <span style="font-size:12px; color:var(--green);">🔒 Sandboxed Tab: ${tab.url}</span>
+        <div style="display:flex; gap:8px;">
+          <a href="${tab.url}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Open External ↗</a>
+          <button class="btn btn-red" onclick="go('shadow://search')">Close</button>
+        </div>
+      </div>
+      <iframe class="web-frame" src="${tab.url}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>`;
+    return;
+  }
+
   if (tab.url === "shadow://search") {
     const safeQ = (tab.query || "").replace(/"/g, "&quot;");
     vp.innerHTML = `<div class="hero">
-      <div style="display:inline-block; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.35); color:#c4b5fd; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:14px;">🛡️ Private Browser • Zero Logs • Ad-Blocked</div>
-      <h1>Shadow<span>Search</span></h1>
-      <p style="color:var(--muted); font-size:14px;">Search the web privately, calculate math, or launch Shadow OS apps</p>
+      <div style="display:inline-block; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.35); color:#c4b5fd; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:12px;">🛡️ Live Private Web Browser • Ad-Blocker Active</div>
+      <h1>Shadow<span>Browser</span></h1>
+      <p style="color:var(--muted); font-size:14px;">Search live web articles, type any URL (e.g. wikipedia.org), or calculate math</p>
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="hero-q" value="${safeQ}" placeholder="Type anything (e.g. cyber security, 25*25, sheets)..." onkeydown="if(event.key==='Enter') executeSearch()">
-        <button class="btn" onclick="executeSearch()">Search</button>
+        <input type="text" id="hero-q" value="${safeQ}" placeholder="Search anything on the web (e.g. Tamil Nadu, Linux, 25*25)..." onkeydown="if(event.key==='Enter') executeLiveSearch()">
+        <button class="btn" onclick="executeLiveSearch()">Search</button>
       </div>
       <div id="search-results"></div>
     </div>`;
-    if (tab.query) executeSearch();
-  } else if (tab.url === "shadow://store") {
+    if (tab.query) executeLiveSearch();
+  }
+  else if (tab.url === "shadow://store") {
     const u = getUser();
     const installed = u ? u.apps : APPS.map(a => a.id);
-    vp.innerHTML = `<div class="container"><h2>🛍️ Shadow App Store</h2><p style="color:var(--muted); font-size:13px; margin:4px 0 20px;">Install or remove independent apps from your 9-Dots Launcher.</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px;">
+    vp.innerHTML = `<div class="container"><h2>🛍️ Shadow App Store</h2><p style="color:var(--muted); font-size:13px; margin:4px 0 20px;">Manage apps in your 9-Dots Launcher.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px;">
         ${APPS.map(a => {
           const has = installed.includes(a.id);
           return `<div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div><div style="font-size:30px; margin-bottom:8px;">${a.icon}</div><h4>${a.name}</h4><p style="font-size:12px; color:var(--muted); margin:6px 0 14px;">${a.desc}</p></div>
+            <div><div style="font-size:28px; margin-bottom:8px;">${a.icon}</div><h4>${a.name}</h4><p style="font-size:12px; color:var(--muted); margin:6px 0 14px;">${a.desc}</p></div>
             ${a.core ? `<button class="btn" style="background:#27273a; width:100%;" disabled>System Core</button>` : `<button class="btn ${has ? "btn-red" : ""}" style="width:100%;" onclick="toggleApp('${a.id}')">${has ? "Uninstall" : "+ Install"}</button>`}
           </div>`;
         }).join("")}
       </div></div>`;
-  } else if (tab.url === "shadow://sheets") {
+  }
+  else if (tab.url === "shadow://sheets") {
     const cols = "ABCDEFGH".split("");
     const data = JSON.parse(localStorage.getItem("sh_sheet") || "{}");
     let html = "<tr><th>#</th>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>";
@@ -248,9 +291,3 @@ function renderView() {
     }
     vp.innerHTML = `<div class="container"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div><h3>📊 Shadow Sheets</h3><span style="font-size:12px; color:var(--muted);">Formulas: <b>=SUM(A1:A5)</b> or <b>=AVG(A1:A5)</b></span></div>
-      <div style="display:flex; gap:8px;"><button class="btn btn-green" onclick="exportCSV()">⬇️ Export CSV</button><button class="btn btn-red" onclick="localStorage.removeItem('sh_sheet'); renderView();">Clear</button></div>
-    </div><div style="overflow-x:auto;"><table class="sheet">${html}</table></div></div>`;
-  } else if (tab.url === "shadow://docs") {
-    const txt = localStorage.getItem("sh_doc") || "";
-    vp.innerHTML = `<div class="container" style="max-width:760px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><h3>📝 Shadow Docs</h3><button class="btn btn-cyan" onclick="downloadTxt()">⬇️ Download .TXT</button></div>
-      <textarea id="doc-box" oninput="localStorage.setItem('sh_doc', this.value)" style="width:100%; height:400px; background:var(--bar); border:1px solid var(--border); border-radius:14px; color:#fff; padding:18px; font-size:14px; line-height:1.6; outline:none;" placeholder="Write private notes here...">${txt}</textarea></div>`;
