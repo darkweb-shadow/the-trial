@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'">
+  <title>Shadow — private workspace</title>
+  <link rel="stylesheet" href="shadow.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div class="brand-copy"><div class="brand-name">SHADOW</div><div class="brand-caption">Your quiet workspace</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home" aria-label="Home"><span class="nav-icon">⌂</span><span class="nav-text">Home</span></button>
+        <button class="nav-item" data-view="docs" aria-label="Docs"><span class="nav-icon">▤</span><span class="nav-text">Docs</span></button>
+        <button class="nav-item" data-view="sheets" aria-label="Sheets"><span class="nav-icon">▦</span><span class="nav-text">Sheets</span></button>
+        <button class="nav-item" data-view="slides" aria-label="Slides"><span class="nav-icon">▱</span><span class="nav-text">Slides</span></button>
+        <button class="nav-item" data-view="drive" aria-label="Drive"><span class="nav-icon">▰</span><span class="nav-text">Drive</span></button>
+        <button class="nav-item" data-view="calendar" aria-label="Calendar"><span class="nav-icon">▣</span><span class="nav-text">Calendar</span></button>
+        <button class="nav-item" data-view="mail" aria-label="Mail"><span class="nav-icon">✉</span><span class="nav-text">Mail</span></button>
+        <button class="nav-item" data-view="maps" aria-label="Maps"><span class="nav-icon">⌖</span><span class="nav-text">Maps</span></button>
+        <button class="nav-item" data-view="meet" aria-label="Meetings"><span class="nav-icon">◉</span><span class="nav-text">Meetings</span></button>
+        <button class="nav-item" data-view="forms" aria-label="Forms"><span class="nav-icon">☷</span><span class="nav-text">Forms</span></button>
+        <button class="nav-item" data-view="chat" aria-label="Chat"><span class="nav-icon">◌</span><span class="nav-text">Chat</span></button>
+        <button class="nav-item" data-view="assistant" aria-label="Search and assistant"><span class="nav-icon">✧</span><span class="nav-text">Search + guide</span></button>
+        <button class="nav-item" data-view="photos" aria-label="Photos"><span class="nav-icon">▧</span><span class="nav-text">Photos</span></button>
+        <button class="nav-item" data-view="privacy" aria-label="Privacy"><span class="nav-icon">◈</span><span class="nav-text">Privacy</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><strong>◉ On-device autosave</strong><p>Your workspace saves in this browser profile only. No account, analytics, or server sync is connected.</p></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <form class="address" id="address-form" role="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="address-input" aria-label="Search the web or enter a website" placeholder="Search the web or enter a website address">
+          <button type="submit" aria-label="Go">↗</button>
+        </form>
+        <div class="top-status"><span class="status-dot"></span><span id="storage-status" aria-live="polite">Checking local save…</span></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-home">
+          <div class="welcome">
+            <div><div class="eyebrow">A calmer corner of the web</div><h1>Good to see you.</h1><p class="subheading">Explore original workspace tools. Drafts autosave in this browser profile; connected services are clearly marked.</p></div>
+            <div class="date" id="today"></div>
+          </div>
+
+          <div class="search-card">
+            <form id="search-form" role="search">
+              <input class="search-input" id="search-input" aria-label="Search the web" placeholder="What are you looking for?" autocomplete="off">
+              <button class="primary" type="submit">Search the web <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="search-foot"><span>Search opens DuckDuckGo in a new tab.</span><span>Search provider may receive your query and connection details.</span></div>
+          </div>
+
+          <div class="section-heading"><h2>Your tools</h2><span>Original Shadow interface · not affiliated with other providers</span></div>
+          <div class="apps">
+            <button class="app-card" data-view="docs"><span class="app-icon">▤</span><strong>Docs</strong><small>Autosaves on this device</small></button>
+            <button class="app-card" data-view="sheets"><span class="app-icon">▦</span><strong>Sheets</strong><small>Simple editable grid · CSV export</small></button>
+            <button class="app-card" data-view="slides"><span class="app-icon">▱</span><strong>Slides</strong><small>Build a simple slide deck</small></button>
+            <button class="app-card" data-view="drive"><span class="app-icon">▰</span><strong>Drive</strong><small>Choose files · no upload</small></button>
+            <button class="app-card" data-view="calendar"><span class="app-icon">▣</span><strong>Calendar</strong><small>Autosaved events and tasks</small></button>
+            <button class="app-card" data-view="mail"><span class="app-icon">✉</span><strong>Email</strong><small>Demo only · no mail service</small></button>
+            <button class="app-card" data-view="maps"><span class="app-icon">⌖</span><strong>Maps</strong><small>Search places externally</small></button>
+            <button class="app-card" data-view="meet"><span class="app-icon">◉</span><strong>Meetings</strong><small>Local UI demo · no video</small></button>
+            <button class="app-card" data-view="forms"><span class="app-icon">☷</span><strong>Forms</strong><small>Autosaved local question</small></button>
+            <button class="app-card" data-view="chat"><span class="app-icon">◌</span><strong>Chat</strong><small>Saved local notes · no network</small></button>
+            <button class="app-card" data-view="assistant"><span class="app-icon">✧</span><strong>Search + guide</strong><small>Web search and local help</small></button>
+            <button class="app-card" data-view="photos"><span class="app-icon">▧</span><strong>Photos</strong><small>Preview selected images locally</small></button>
+            <button class="app-card" data-view="privacy"><span class="app-icon">◈</span><strong>Privacy center</strong><small>Clear limits, no visitor tracking</small></button>
+          </div>
+
+          <div class="section-heading"><h2>Privacy, without the hype</h2><span>Prototype status</span></div>
+          <div class="grid-two">
+            <div class="panel privacy-row"><div class="privacy-icon">✓</div><div><h3>No visitor analytics in this prototype</h3><p>This page does not collect visitor names, IP addresses, or browsing history. It also cannot identify who opens a copy of this file.</p></div><span class="pill">LOCAL UI</span></div>
+            <div class="panel"><h3>Protection is not anonymity</h3><p>This is a website prototype, not a hardened browser or a Tor replacement. Websites and network providers can still see connection information.</p></div>
+          </div>
+          <p class="footer-note">Shadow is an independent project prototype with original interface code and no third-party product branding or UI assets. Choose a license before publishing it as open source: open-source licenses grant usage rights but do not erase copyright or guarantee that nobody will make a claim.</p>
+        </section>
+
+        <section class="view" id="view-docs">
+          <div class="eyebrow">Private writing</div><h1 class="page-title">Docs</h1><p class="page-intro">Draft and title autosave in this browser profile only. Use the toolbar for simple Markdown formatting; nothing is uploaded or synced.</p>
+          <div class="toolbar"><button class="secondary" id="doc-bold" type="button">Bold</button><button class="secondary" id="doc-italic" type="button">Italic</button><button class="secondary" id="doc-heading" type="button">Heading</button><button class="secondary" id="doc-list" type="button">List item</button><button class="secondary" id="doc-preview-toggle" type="button">Preview</button><span class="save-state" id="doc-state">Saved on this device</span></div>
+          <div class="toolbar"><button class="secondary" id="download-doc">Download .txt</button><button class="secondary" id="download-markdown">Download .md</button><button class="secondary" id="clear-doc">Clear draft</button></div>
+          <input class="doc-title" id="doc-title" aria-label="Document title" placeholder="Untitled document">
+          <textarea class="editor" id="doc-editor" aria-label="Document text" placeholder="Start writing here..."></textarea>
+          <pre class="editor doc-preview" id="doc-preview" aria-label="Document preview" hidden></pre>
+        </section>
+
+        <section class="view" id="view-sheets">
+          <div class="eyebrow">Private spreadsheet</div><h1 class="page-title">Sheets</h1><p class="page-intro">Cells autosave in this browser profile. Export creates a separate file only when you choose it.</p>
+          <div class="toolbar"><button class="secondary" id="export-csv">Export CSV</button><label class="secondary" for="import-csv-file">Import CSV</label><input id="import-csv-file" type="file" accept=".csv,text/csv" hidden><button class="secondary" id="clear-sheet">Clear grid</button><span class="save-state" id="sheet-state">Saved on this device</span></div>
+          <p class="page-intro">Formulas supported: <code>=SUM(A1:A5)</code> and <code>=AVG(A1:A5)</code>.</p>
+          <div class="sheet-wrap"><table class="sheet" id="sheet" aria-label="Editable spreadsheet"></table></div>
+        </section>
+
+        <section class="view" id="view-slides">
+          <div class="eyebrow">Private presentation</div><h1 class="page-title">Slides</h1><p class="page-intro">This simple text slide deck autosaves in this browser profile. Download a text copy whenever you want.</p>
+          <div class="form-grid">
+            <input class="field" id="slide-heading" placeholder="Slide heading" aria-label="Slide heading">
+            <textarea class="field-area" id="slide-body" placeholder="Slide notes or content" aria-label="Slide content"></textarea>
+            <div class="toolbar"><button class="primary" id="add-slide">Add slide</button><button class="secondary" id="download-slides">Download text deck</button><button class="secondary" id="clear-slides">Clear deck</button><span class="save-state">Autosaved locally</span></div>
+          </div>
+          <div class="item-list" id="slide-list"><p class="empty-note">No slides yet.</p></div>
+        </section>
+
+        <section class="view" id="view-drive">
+          <div class="eyebrow">Local file picker</div><h1 class="page-title">Drive</h1><p class="page-intro">Choose files to list their names and sizes in this tab. File contents are not read, uploaded, synchronized, or stored by Shadow.</p>
+          <div class="toolbar"><label class="secondary" for="drive-files">Choose files</label><input id="drive-files" type="file" multiple hidden><button class="secondary" id="clear-files">Clear list</button></div>
+          <div class="item-list" id="drive-list"><p class="empty-note">No files selected.</p></div>
+          <div class="warning warning-spaced">This is not cloud storage. Closing or reloading this page clears the list; original files stay where they are on your device.</div>
+        </section>
+
+        <section class="view" id="view-calendar">
+          <div class="eyebrow">Private planner</div><h1 class="page-title">Calendar & tasks</h1><p class="page-intro">Events autosave in this browser profile. There are no notifications or calendar sync.</p>
+          <form class="form-grid" id="event-form">
+            <input class="field" id="event-title" placeholder="Event or task" aria-label="Event or task" required>
+            <input class="field" id="event-date" type="datetime-local" aria-label="Date and time">
+            <button class="primary" type="submit">Add event</button>
+          </form>
+          <div class="item-list" id="event-list"><p class="empty-note">No events or tasks.</p></div>
+        </section>
+
+        <section class="view" id="view-mail">
+          <div class="eyebrow">Service availability</div><h1 class="page-title">Mail</h1><p class="page-intro">A mail address is a service, not just a screen. This prototype does not create inboxes or send messages.</p>
+          <div class="warning"><strong>@shadow.com is not provisioned.</strong> This compose screen does not send mail or create accounts. Draft fields autosave locally in this browser profile only.</div>
+          <div class="section-heading"><h2>Private draft</h2></div>
+          <form class="form-grid" id="mail-form">
+            <input class="field" id="mail-to" type="email" placeholder="To" aria-label="Recipient email">
+            <input class="field" id="mail-subject" placeholder="Subject" aria-label="Email subject">
+            <textarea class="field-area" id="mail-body" placeholder="Message (not sent)" aria-label="Email message"></textarea>
+            <div class="toolbar"><button class="secondary" type="button" id="clear-mail">Clear draft</button><span class="save-state">Saved here · not sent</span></div>
+          </form>
+          <div class="section-heading"><h2>What a real mail service needs</h2></div>
+          <div class="feature-list">
+            <div class="feature"><strong>Verified domain and DNS</strong><p>Domain ownership, SPF, DKIM, and DMARC configuration.</p></div>
+            <div class="feature"><strong>Secure mail infrastructure</strong><p>Authenticated transport, encryption in transit, backups, and monitored updates.</p></div>
+            <div class="feature"><strong>Account safety</strong><p>Strong authentication, recovery flow, rate limits, and abuse reporting.</p></div>
+            <div class="feature"><strong>Clear privacy commitments</strong><p>Data minimization, retention rules, transparent access controls, and independent review.</p></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-maps">
+          <div class="eyebrow">External place search</div><h1 class="page-title">Maps</h1><p class="page-intro">Search OpenStreetMap in a new tab. The map provider and your network may receive the place query and connection details.</p>
+          <form class="search-card" id="map-form">
+            <div class="inline-search"><input class="search-input" id="map-query" placeholder="Find a place or address" aria-label="Place or address"><button class="primary" type="submit">Find place ↗</button></div>
+          </form>
+          <p class="footer-note">No location permission is requested by this prototype. It does not show your current location.</p>
+        </section>
+
+        <section class="view" id="view-meet">
+          <div class="eyebrow">Meeting room concept</div><h1 class="page-title">Meetings</h1><p class="page-intro">This interface does not access your camera or microphone and does not connect to other people.</p>
+          <div class="panel"><div class="privacy-row"><div class="privacy-icon">◉</div><div><h3 id="meeting-status">No demo room active</h3><p id="meeting-detail">Start a local UI demo to see the meeting controls. No media or network connection will be made.</p></div></div>
+            <div class="toolbar toolbar-spaced"><button class="primary" id="meeting-start">Start UI demo</button><button class="secondary" id="meeting-stop" disabled>End demo</button></div>
+            <div class="toolbar"><button class="secondary" id="camera-toggle" disabled>Camera off</button><button class="secondary" id="mic-toggle" disabled>Microphone off</button></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-forms">
+          <div class="eyebrow">Private form builder</div><h1 class="page-title">Forms</h1><p class="page-intro">Question and preview answer autosave in this browser profile. Nothing is submitted to a server.</p>
+          <form class="form-grid" id="form-builder">
+            <input class="field" id="form-question" placeholder="Write a question" aria-label="Form question" required>
+            <button class="primary" type="submit">Create preview</button>
+          </form>
+          <div class="panel form-preview" id="form-preview">
+            <h3 id="form-question-preview"></h3>
+            <form class="form-grid" id="answer-form"><input class="field" id="form-answer" placeholder="Your answer" aria-label="Your answer"><button class="secondary" type="submit">Save answer locally</button></form>
+            <p id="form-result" class="footer-note"></p>
+          </div>
+        </section>
+
+        <section class="view" id="view-chat">
+          <div class="eyebrow">Local notes chat</div><h1 class="page-title">Chat</h1><p class="page-intro">Messages autosave in this browser profile. No contacts, account, delivery, or network connection.</p>
+          <div class="chat-box" id="chat-box" aria-live="polite"><p class="empty-note" id="chat-empty">No saved messages yet.</p></div>
+          <form class="toolbar" id="chat-form"><input class="field flex-field" id="chat-message" placeholder="Write a private note" aria-label="Message"><button class="primary" type="submit">Add note</button><button class="secondary" type="button" id="clear-chat">Clear</button></form>
+        </section>
+
+        <section class="view" id="view-assistant">
+          <div class="eyebrow">Search + local guide</div><h1 class="page-title">Search & guide</h1><p class="page-intro">Search opens an external provider. The local guide below is a static help page, not an AI model; your text is not sent to an AI service.</p>
+          <form class="search-card" id="assistant-search-form"><div class="inline-search"><input class="search-input" id="assistant-query" placeholder="Search the web" aria-label="Search the web"><button class="primary" type="submit">Search ↗</button></div></form>
+          <div class="section-heading"><h2>Local help</h2><span>No prompt is collected</span></div>
+          <div class="feature-list"><div class="feature"><strong>Where are drafts saved?</strong><p>In this browser profile on this device only. They are not encrypted by Shadow or synced to a server.</p></div><div class="feature"><strong>Is Shadow an anonymous browser?</strong><p>No. Websites and network providers can still see connection information; this is only a web page prototype.</p></div><div class="feature"><strong>Can I create Shadow email?</strong><p>Not yet. A real mail service needs domain ownership, secure infrastructure, and a backend.</p></div><div class="feature"><strong>Can Shadow block every tracker?</strong><p>No. This web page does not include network-level blocking or browser isolation.</p></div></div>
+        </section>
+
+        <section class="view" id="view-photos">
+          <div class="eyebrow">Temporary image preview</div><h1 class="page-title">Photos</h1><p class="page-intro">Select up to 6 images (8 MB each) to preview locally. They are not uploaded or saved; the limit keeps memory use manageable on phones.</p>
+          <div class="toolbar"><label class="secondary" for="photo-files">Choose images</label><input id="photo-files" type="file" accept="image/*" multiple hidden><button class="secondary" id="clear-photos">Clear previews</button><span class="save-state" id="photo-state" aria-live="polite"></span></div>
+          <div class="photo-grid" id="photo-grid"></div>
+        </section>
+
+        <section class="view" id="view-privacy">
+          <div class="eyebrow">Honest security notes</div><h1 class="page-title">Privacy center</h1><p class="page-intro">Your workspace saves locally. No access analytics or visitor log is implemented.</p>
+          <div class="feature-list">
+            <div class="feature"><strong>What is saved</strong><p>Docs, Sheets, Slides, calendar items, mail draft fields, form preview data, and chat messages are stored in this browser's local storage.</p></div>
+            <div class="feature"><strong>Local storage limits</strong><p>Data is not encrypted by this app. Anyone using this browser profile or device may be able to access it. Browser storage can also be cleared or run out of space.</p></div>
+            <div class="feature"><strong>No visitor tracking</strong><p>This prototype does not collect visitors' names or IP addresses, account passwords, or browsing logs. Your own mail draft is saved locally as described above.</p></div>
+            <div class="feature"><strong>Search provider</strong><p>Web searches open DuckDuckGo externally. That provider and your network may receive query or connection data under their own practices.</p></div>
+            <div class="feature"><strong>Ads and trackers</strong><p>This prototype has no functioning network-level ad/tracker blocker. A shield graphic or browser setting cannot guarantee blocking.</p></div>
+            <div class="feature"><strong>IP visibility</strong><p>A normal website cannot hide your IP from the sites or network services you connect to. Do not rely on this demo for anonymity or sensitive activity.</p></div>
+            <div class="feature"><strong>Hosting provider</strong><p>If you publish this page online, your hosting or network provider may receive visitor IP addresses or keep server logs. This frontend cannot control their retention.</p></div>
+            <div class="feature"><strong>Local launch</strong><p>Run <code>python3 serve.py</code> to use a loopback-only static server. It serves only the three app files, has no API, and does not log requests.</p></div>
+            <div class="feature"><strong>Lightweight by design</strong><p>Plain HTML, CSS, and JavaScript; no framework or external assets. Formula work is limited to the small grid, and photo previews are capped for mobile memory.</p></div>
+            <div class="feature"><strong>Production readiness</strong><p>No backend, authentication, synchronization, encryption-at-rest layer, security audit, or service operator is included.</p></div>
+          </div>
+          <div class="toolbar toolbar-spaced"><button class="secondary" id="backup-workspace">Download unencrypted backup (.json)</button><label class="secondary" for="restore-workspace">Restore JSON backup</label><input id="restore-workspace" type="file" accept="application/json,.json" hidden><button class="danger-button" id="erase-workspace">Erase saved workspace data</button><span id="privacy-state" class="save-state" aria-live="polite"></span></div>
+          <div class="section-heading"><h2>Encrypted backup</h2><span>Passphrase-protected export · local autosave remains unencrypted</span></div>
+          <div class="form-grid">
+            <input class="field" id="backup-passphrase" type="password" autocomplete="new-password" minlength="12" placeholder="Passphrase (at least 12 characters)" aria-label="Backup passphrase">
+            <input class="field" id="backup-passphrase-confirm" type="password" autocomplete="new-password" minlength="12" placeholder="Confirm passphrase for export" aria-label="Confirm backup passphrase">
+            <div class="toolbar"><button class="secondary" id="download-encrypted-backup" type="button">Download encrypted backup</button><label class="secondary" for="restore-encrypted-file">Choose encrypted backup</label><input id="restore-encrypted-file" type="file" accept=".shadow.json,application/json" hidden><button class="secondary" id="restore-encrypted-backup" type="button">Decrypt & restore</button></div>
+          </div>
+          <p class="footer-note">Uses browser Web Crypto (AES-GCM with a PBKDF2-derived key). The passphrase is never saved; if you lose it, the encrypted backup cannot be recovered. This only encrypts exported backups, not browser autosave.</p>
+          <p class="footer-note">Search is external: DuckDuckGo receives submitted queries and may see connection details. Drive file lists and Photos previews are not saved. Downloads/exports happen only when you choose them.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="shadow.js"></script>
+</body>
+</html>
