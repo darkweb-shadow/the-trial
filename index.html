@@ -4,88 +4,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <title>Shadow OS • Private Ecosystem</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Shadow Browser & OS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: radial-gradient(circle at top, #181430 0%, #09090d 65%); color: #f4f4f5; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* Top Browser & OS Bar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: rgba(17, 17, 24, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #262636; position: sticky; top: 0; z-index: 50; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+        .dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
+        .nav-right { display: flex; align-items: center; gap: 14px; position: relative; }
+
+        .btn { background: #8b5cf6; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background: #7c3aed; box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+        .btn-red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-red:hover { background: #ef4444; color: #fff; }
+        .dots-btn { background: #1e1e2a; border: 1px solid #2e2e40; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .dots-btn:hover { border-color: #8b5cf6; background: #272736; }
+
+        /* Floating 9-Dots Launcher */
+        .launcher { display: none; position: absolute; top: 52px; right: 0; width: 310px; background: #14141d; border: 1px solid #2c2c3e; border-radius: 18px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.85); z-index: 100; }
+        .launcher.open { display: block; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+        .tile { display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 12px; background: #1d1d29; color: #e4e4e7; text-decoration: none; font-size: 12px; font-weight: 500; border: 1px solid transparent; transition: 0.2s; }
+        .tile:hover { border-color: #8b5cf6; background: #262636; transform: translateY(-2px); }
+        .tile span { font-size: 24px; margin-bottom: 6px; }
+
+        /* Center Hero Browser Search */
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+        .badge { background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35); color: #c4b5fd; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+        h1 { font-size: 62px; font-weight: 800; letter-spacing: -2px; margin-bottom: 10px; }
+        h1 span { background: linear-gradient(135deg, #a855f7, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .sub { color: #9ca3af; font-size: 15px; margin-bottom: 30px; }
+
+        /* Browser Omni-Bar */
+        .omnibar { display: flex; align-items: center; width: 100%; max-width: 650px; background: #14141d; border: 1px solid #2e2e40; border-radius: 999px; padding: 10px 14px 10px 22px; box-shadow: 0 10px 35px rgba(0,0,0,0.5); transition: 0.25s; }
+        .omnibar:focus-within { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22); }
+        .omnibar input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px; margin: 0 12px; }
+
+        /* Quick App Pills */
+        .pills { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center; }
+        .pill { background: #191924; border: 1px solid #2b2b3d; color: #d4d4d8; padding: 9px 18px; border-radius: 10px; font-size: 13px; text-decoration: none; font-weight: 500; transition: 0.2s; }
+        .pill:hover { border-color: #8b5cf6; color: #fff; background: #222230; }
+
+        /* Built-in Browser Frame View */
+        .browser-frame-box { display: none; width: 100%; max-width: 1100px; height: 72vh; margin-top: 20px; background: #12121a; border: 1px solid #2e2e40; border-radius: 14px; overflow: hidden; flex-direction: column; }
+        .browser-frame-box.active { display: flex; }
+        .frame-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #1b1b26; border-bottom: 1px solid #2e2e40; font-size: 13px; color: #a1a1aa; }
+        iframe { flex: 1; width: 100%; border: none; background: #fff; }
+
+        /* Results & Modal */
+        .results { width: 100%; max-width: 650px; margin-top: 20px; text-align: left; }
+        .card { background: #14141d; border: 1px solid #2a2a3b; padding: 16px 20px; border-radius: 12px; margin-bottom: 10px; }
+        .card a { color: #c084fc; font-weight: 600; text-decoration: none; font-size: 16px; }
+        .card p { color: #9ca3af; font-size: 13px; margin-top: 4px; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-card { background: #14141d; border: 1px solid #2e2e40; padding: 28px; border-radius: 18px; width: 100%; max-width: 390px; }
+        .modal-card input { width: 100%; padding: 12px; margin: 8px 0; background: #0c0c12; border: 1px solid #2e2e40; border-radius: 10px; color: #fff; outline: none; }
+
+        footer { text-align: center; padding: 16px; font-size: 12px; color: #71717a; border-top: 1px solid #1f1f2b; }
+    </style>
 </head>
 <body>
     <header>
-        <a href="index.html" class="brand-badge"><span class="dot"></span> Shadow OS</a>
+        <a href="index.html" class="brand"><span class="dot"></span> Shadow Browser</a>
         <div class="nav-right">
             <div id="auth-area"></div>
-            <button class="icon-btn" onclick="toggleLauncherMenu()" title="Shadow Apps">⠿</button>
-            <div id="launcher-menu" class="launcher-menu">
-                <div style="font-size:11px; color:#a1a1aa; font-weight:700; letter-spacing:1px;">SHADOW ECOSYSTEM</div>
-                <div id="launcher-grid" class="launcher-grid"></div>
+            <button class="dots-btn" onclick="toggleLauncherMenu()" title="Shadow Apps">⠿</button>
+            <div id="launcher-menu" class="launcher">
+                <div style="font-size:11px; color:#9ca3af; font-weight:700; letter-spacing:1px;">SHADOW APPS</div>
+                <div id="launcher-grid" class="grid"></div>
             </div>
         </div>
     </header>
 
-    <main class="main-center">
-        <div class="shield-badge">🛡️ End-to-End Local Encryption • Zero Trackers</div>
-        <h1 class="hero-title">Shadow<span>Search</span></h1>
-        <p class="subtitle">Independent Search, Productivity Suite & App Ecosystem</p>
+    <main>
+        <div class="badge">🛡️ Ad-Blocker Active • No-Referrer Sandbox • Shadow OS</div>
+        <h1>Shadow<span>Browser</span></h1>
+        <p class="sub">Enter a website URL (e.g. wikipedia.org) or search your Shadow Ecosystem</p>
 
-        <form class="search-bar" onsubmit="handleSearchSubmit(event)">
-            <span>🔍</span>
-            <input type="text" id="search-input" placeholder="Search apps, spreadsheets, documents, or press Enter..." onkeyup="runInternalSearch()" autocomplete="off">
-            <button type="submit" class="primary-btn" style="padding:6px 14px;">Search</button>
+        <form class="omnibar" onsubmit="handleOmniSearch(event)">
+            <span>🔒</span>
+            <input type="text" id="search-input" placeholder="Type URL (https://...) or search apps & notes..." onkeyup="liveLocalSearch()" autocomplete="off">
+            <button type="submit" class="btn">Go</button>
         </form>
 
-        <div class="quick-pills">
-            <a href="sheets.html" class="pill-btn">📊 Shadow Sheets</a>
-            <a href="docs.html" class="pill-btn">📝 Shadow Docs</a>
-            <a href="store.html" class="pill-btn">🛍️ App Store</a>
-            <a href="radar.html" class="pill-btn">📡 Visitor Radar</a>
+        <div class="pills">
+            <a href="sheets.html" class="pill">📊 Shadow Sheets</a>
+            <a href="docs.html" class="pill">📝 Shadow Docs</a>
+            <a href="store.html" class="pill">🛍️ App Store</a>
+            <a href="radar.html" class="pill">📡 Visitor Radar</a>
         </div>
 
-        <div id="search-results" class="search-results"></div>
+        <div id="search-results" class="results"></div>
+
+        <!-- Sandboxed In-Page Web Viewer -->
+        <div id="browser-box" class="browser-frame-box">
+            <div class="frame-bar">
+                <span id="frame-url">🔒 Sandboxed Viewer</span>
+                <button class="btn-red" onclick="closeBrowserFrame()">✕ Close Tab</button>
+            </div>
+            <iframe id="web-frame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
     </main>
 
     <footer>Built from scratch by Joe Akash • 100% Independent Code</footer>
 
     <script src="system.js"></script>
     <script>
-        function handleSearchSubmit(e) {
+        // Fix class mapping for system.js launcher
+        const origRender = renderLauncher;
+        renderLauncher = function() {
+            origRender();
+            document.querySelectorAll('.app-tile').forEach(el => el.className = 'tile');
+            document.querySelectorAll('.primary-btn').forEach(el => el.className = 'btn');
+            document.querySelectorAll('.danger-btn').forEach(el => el.className = 'btn-red');
+            const m = document.getElementById('auth-modal');
+            if (m && m.firstElementChild) m.firstElementChild.className = 'modal-card';
+        };
+
+        function handleOmniSearch(e) {
             e.preventDefault();
-            runInternalSearch();
+            const val = document.getElementById('search-input').value.trim();
+            if (!val) return;
+
+            // If user typed a website URL (e.g., wikipedia.org or https://example.com)
+            if (val.includes('.') && !val.includes(' ')) {
+                const url = val.startsWith('http') ? val : 'https://' + val;
+                document.getElementById('frame-url').innerText = '🔒 Sandboxed Tab: ' + url;
+                document.getElementById('web-frame').src = url;
+                document.getElementById('browser-box').classList.add('active');
+                document.getElementById('search-results').innerHTML = '';
+            } else {
+                liveLocalSearch();
+            }
         }
 
-        function runInternalSearch() {
+        function closeBrowserFrame() {
+            document.getElementById('browser-box').classList.remove('active');
+            document.getElementById('web-frame').src = '';
+        }
+
+        function liveLocalSearch() {
             const q = document.getElementById('search-input').value.toLowerCase().trim();
-            const box = document.getElementById('search-results');
-            if (!q) { box.innerHTML = ''; return; }
-
-            const appMatches = ALL_APPS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
-            const savedDoc = localStorage.getItem('shadow_doc_content') || '';
-            const savedSheet = localStorage.getItem('shadow_sheet_data') || '';
-
-            let html = appMatches.map(a => `
-                <div class="result-card">
-                    <a href="${a.url}">${a.emoji} ${a.name}</a>
-                    <p>${a.desc}</p>
-                </div>
-            `).join('');
-
-            if (savedDoc.toLowerCase().includes(q)) {
-                html += `
-                    <div class="result-card">
-                        <a href="docs.html">📝 Found inside Shadow Docs</a>
-                        <p>${savedDoc.slice(0, 120)}...</p>
-                    </div>
-                `;
-            }
-
-            if (savedSheet.toLowerCase().includes(q)) {
-                html += `
-                    <div class="result-card">
-                        <a href="sheets.html">📊 Found inside Shadow Sheets</a>
-                        <p>Matching cell data found in your saved spreadsheet.</p>
-                    </div>
-                `;
-            }
-
-            box.innerHTML = html || `<div class="result-card"><p>No local apps or saved files matched "<b>${q}</b>". Try searching <b>sheets</b>, <b>docs</b>, <b>store</b>, or <b>radar</b>.</p></div>`;
-        }
-    </script>
-</body>
-</html>
