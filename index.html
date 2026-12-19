@@ -1,79 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#0b1020">
-	<meta name="description" content="Meet Joe Akash A, an Information Science student and cybersecurity beginner at Azim Premji University.">
-	<title>Joe Akash A | Student &amp; Cybersecurity Beginner</title>
-	<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Shadow OS • Search & Ecosystem</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<a class="skip-link" href="#main">Skip to content</a>
-	<header class="site-header">
-		<a class="brand" href="index.html" aria-label="Joe Akash A, home">
-			<span class="brand-mark" aria-hidden="true">J</span>
-			<span>Joe Akash A</span>
-		</a>
-		<nav class="site-nav" aria-label="Main navigation">
-			<a href="index.html" aria-current="page">Home</a>
-			<a href="about.html">About</a>
-			<a href="skills.html">Skills</a>
-			<a href="projects.html">Projects</a>
-			<a href="contact.html">Contact</a>
-		</nav>
-	</header>
-	<main class="page-shell" id="main">
-		<section class="hero" aria-labelledby="hero-title">
-			<div>
-				<p class="eyebrow">BSc Information Science student</p>
-				<h1 id="hero-title">Curiosity today.<br><span class="highlight">Safer technology tomorrow.</span></h1>
-				<p class="lead">I’m Joe Akash A, a first-year student at Azim Premji University, Bengaluru, and a beginner in cybersecurity. I’m building my foundations while exploring technology, chess, and martial arts.</p>
-				<div class="actions">
-					<a class="button button-primary" href="about.html">Get to know me <span aria-hidden="true">↗</span></a>
-					<a class="button" href="contact.html">Contact me</a>
-				</div>
-			</div>
-			<aside class="hero-card" aria-label="Joe Akash A's current studies">
-  <div class="monogram">
-	<img src="photo.jpg" alt="Joe Akash A">
-</div>
+    <header>
+        <a href="index.html" class="brand-badge"><span class="dot"></span> Shadow OS</a>
+        <div class="nav-right">
+            <div id="auth-area"></div>
+            <button class="icon-btn" onclick="toggleLauncherMenu()" title="Shadow Apps">⠿</button>
+            <div id="launcher-menu" class="launcher-menu">
+                <div style="font-size:12px; color:#9ca3af; font-weight:600;">SHADOW APPS</div>
+                <div id="launcher-grid" class="launcher-grid"></div>
+            </div>
+        </div>
+    </header>
 
-  <p class="card-label">Currently studying</p>
-  <h2>Information Science</h2>
-  <p>First year · Azim Premji University<br>Bengaluru, India</p>
+    <main class="main-center">
+        <h1 class="hero-title">Shadow<span>Search</span></h1>
+        <p class="subtitle">100% Independent Ecosystem • Zero Third-Party Trackers</p>
 
-  <div class="hero-facts">
-    <span>Cybersecurity beginner</span>
-    <span>Class XII · 83%</span>
-  </div>
-</aside>
-		</section>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search Shadow Apps, Sheets, Docs, or saved notes..." onkeyup="runInternalSearch()">
+        </div>
 
-		<section class="home-section" aria-labelledby="discover-title">
-			<div class="section-heading">
-				<h2 id="discover-title">A little about me</h2>
-				<p>From my studies to the activities I enjoy outside the classroom.</p>
-			</div>
-			<div class="quick-grid">
-				<a class="quick-card" href="about.html">
-					<h3>About me <span aria-hidden="true">↗</span></h3>
-					<p>My education, interests, and the journey that brought me here.</p>
-				</a>
-				<a class="quick-card" href="skills.html">
-					<h3>What I’m learning <span aria-hidden="true">↗</span></h3>
-					<p>Cybersecurity fundamentals and the foundations of Information Science.</p>
-				</a>
-				<a class="quick-card" href="projects.html">
-					<h3>Learning projects <span aria-hidden="true">↗</span></h3>
-					<p>Beginner-friendly notes and responsible cybersecurity practice.</p>
-				</a>
-			</div>
-		</section>
-	</main>
-	<footer class="site-footer">
-		<p>© 2026 Joe Akash A</p>
-		<p>Learning with curiosity and responsibility.</p>
-	</footer>
+        <div id="search-results" class="search-results"></div>
+    </main>
+
+    <!-- Shadow ID Account Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-box">
+            <h3 style="margin-bottom:6px;">Shadow ID Account</h3>
+            <p style="font-size:12px; color:#9ca3af; margin-bottom:12px;">Create or login to your independent Shadow OS identity.</p>
+            <input type="text" id="auth-user" placeholder="Choose Username (e.g. akash)">
+            <input type="password" id="auth-pass" placeholder="Password">
+            <p id="auth-msg" style="font-size:12px; color:#f87171; margin:6px 0;"></p>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+                <button class="primary-btn" style="flex:1;" onclick="handleLogin()">Login</button>
+                <button class="primary-btn" style="flex:1; background:#2563eb;" onclick="handleRegister()">Create ID</button>
+                <button class="danger-btn" onclick="closeAuthModal()">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>Built from scratch by Joe Akash • 100% Copyright-Free Independent Code</footer>
+
+    <script src="system.js"></script>
+    <script>
+        function openAuthModal() { document.getElementById('auth-modal').classList.add('active'); }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.remove('active'); }
+
+        async function handleRegister() {
+            const u = document.getElementById('auth-user').value;
+            const p = document.getElementById('auth-pass').value;
+            const res = await registerShadowAccount(u, p);
+            if (res.ok) location.reload();
+            else document.getElementById('auth-msg').innerText = res.msg;
+        }
+
+        async function handleLogin() {
+            const u = document.getElementById('auth-user').value;
+            const p = document.getElementById('auth-pass').value;
+            const res = await loginShadowAccount(u, p);
+            if (res.ok) location.reload();
+            else document.getElementById('auth-msg').innerText = res.msg;
+        }
+
+        function runInternalSearch() {
+            const q = document.getElementById('search-input').value.toLowerCase().trim();
+            const box = document.getElementById('search-results');
+            if (!q) { box.innerHTML = ''; return; }
+
+            // Search across Shadow Apps + Saved Docs + Saved Sheets
+            const appMatches = ALL_APPS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+            const savedDoc = localStorage.getItem('shadow_doc_content') || '';
+            let html = appMatches.map(a => `
+                <div class="result-card">
+                    <a href="${a.url}">${a.emoji} ${a.name}</a>
+                    <p>${a.desc}</p>
+                </div>
+            `).join('');
+
+            if (savedDoc.toLowerCase().includes(q)) {
+                html += `
+                    <div class="result-card">
+                        <a href="docs.html">📝 Found inside your Shadow Docs</a>
+                        <p>${savedDoc.slice(0, 120)}...</p>
+                    </div>
+                `;
+            }
+
+            box.innerHTML = html || `<div class="result-card"><p>No matching apps or local documents found for "${q}".</p></div>`;
+        }
+    </script>
 </body>
 </html>

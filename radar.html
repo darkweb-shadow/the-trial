@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Visitor Radar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .radar-wrap { max-width: 900px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; background: #15151f; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #242433; font-size: 13px; text-align: left; }
+        th { background: #1d1d2b; color: #a855f7; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-badge"><span class="dot"></span> Visitor Radar</a>
+        <div class="nav-right">
+            <div id="auth-area"></div>
+            <button class="icon-btn" onclick="toggleLauncherMenu()">⠿</button>
+            <div id="launcher-menu" class="launcher-menu">
+                <div style="font-size:12px; color:#9ca3af; font-weight:600;">SHADOW APPS</div>
+                <div id="launcher-grid" class="launcher-grid"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="radar-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h2>📡 Visitor Traffic Radar</h2>
+                <p style="font-size:13px; color:#9ca3af;">100% First-Party Self-Hosted Logs (Zero External Trackers)</p>
+            </div>
+            <button class="danger-btn" onclick="clearLogs()">Clear Logs</button>
+        </div>
+        <table>
+            <thead>
+                <tr><th>Time</th><th>Page Visited</th><th>OS / Platform</th><th>Screen</th><th>Browser Info</th></tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+        </table>
+    </div>
+
+    <script src="system.js"></script>
+    <script>
+        function renderLogs() {
+            const logs = JSON.parse(localStorage.getItem('shadow_visitor_logs') || '[]');
+            document.getElementById('log-body').innerHTML = logs.map(l => `
+                <tr>
+                    <td>${l.time}</td>
+                    <td style="color:#22c55e;">${l.page}</td>
+                    <td>${l.platform}</td>
+                    <td>${l.screen}</td>
+                    <td style="color:#9ca3af;">${l.userAgent}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="5">No visits logged yet.</td></tr>';
+        }
+
+        function clearLogs() {
+            localStorage.removeItem('shadow_visitor_logs');
+            renderLogs();
+        }
+
+        window.addEventListener('DOMContentLoaded', renderLogs);
+    </script>
+</body>
+</html>

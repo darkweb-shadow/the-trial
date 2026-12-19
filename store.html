@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow App Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .store-container { max-width: 850px; margin: 40px auto; padding: 0 20px; flex: 1; width: 100%; }
+        .app-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }
+        .store-card { background: #171721; border: 1px solid #282838; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .store-card h3 { font-size: 18px; margin: 10px 0 6px; }
+        .store-card p { font-size: 13px; color: #9ca3af; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-badge"><span class="dot"></span> Shadow OS</a>
+        <div class="nav-right">
+            <div id="auth-area"></div>
+            <button class="icon-btn" onclick="toggleLauncherMenu()">⠿</button>
+            <div id="launcher-menu" class="launcher-menu">
+                <div style="font-size:12px; color:#9ca3af; font-weight:600;">SHADOW APPS</div>
+                <div id="launcher-grid" class="launcher-grid"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="store-container">
+        <h2>🛍️ Shadow App Store</h2>
+        <p style="color:#9ca3af; font-size:14px; margin-top:4px;">Install or remove independent web apps from your 9-Dots Launcher.</p>
+        <div id="store-grid" class="app-list"></div>
+    </div>
+
+    <footer>100% Independent App Ecosystem • Built by Joe Akash</footer>
+
+    <script src="system.js"></script>
+    <script>
+        function renderStore() {
+            const user = getCurrentUser();
+            const installed = user ? user.installedApps : ['search', 'store', 'sheets', 'docs', 'radar'];
+            const grid = document.getElementById('store-grid');
+
+            grid.innerHTML = ALL_APPS.map(app => {
+                const isInstalled = installed.includes(app.id);
+                let actionBtn = '';
+                if (app.core) {
+                    actionBtn = `<button class="primary-btn" style="background:#272736; cursor:default;" disabled>Core System App</button>`;
+                } else if (isInstalled) {
+                    actionBtn = `<button class="danger-btn" style="width:100%;" onclick="toggleAndRefresh('${app.id}')">Uninstall</button>`;
+                } else {
+                    actionBtn = `<button class="primary-btn" style="width:100%;" onclick="toggleAndRefresh('${app.id}')">+ Install App</button>`;
+                }
+
+                return `
+                    <div class="store-card">
+                        <div>
+                            <div style="font-size:32px;">${app.emoji}</div>
+                            <h3>${app.name}</h3>
+                            <p>${app.desc}</p>
+                        </div>
+                        ${actionBtn}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleAndRefresh(id) {
+            toggleAppInstall(id);
+            renderStore();
+        }
+
+        window.addEventListener('DOMContentLoaded', renderStore);
+    </script>
+</body>
+</html>
